@@ -44,12 +44,23 @@ export default function NoticeBoardPage() {
     },
     */
     {
+      id: "cme-paediatric-neurology-jan-2027",
+      title: "CME on Advances in Paediatric Neurology: Cerebral Palsy, Neurorehabilitation and Neurometabolic Disorders",
+      type: "event",
+      priority: "high",
+      date: "2027-01-10",
+      isNew: Date.now() < new Date("2027-01-10T13:00:00+06:00").getTime(),
+      bannerImage: "/images/cme-january-2027.jpg",
+      registrationUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeNa7aHtHrNTHjleij5s7zqhDZyFeflZMDo2rX7gcws6OEz8Q/viewform?usp=dialog",
+      description: "We are pleased to announce the CME on \"Advances in Paediatric Neurology: Cerebral Palsy, Neurorehabilitation and Neurometabolic Disorders\" organized by Bangladesh Child Neurology Society (BCNS).\n\n📅 Date: 10 January 2027\n⏰ Time: 09:00 AM - 01:00 PM\n🏥 Venue: Conference Hall, 2nd Floor, National Institute of Neurosciences & Hospital (NINS&H), Dhaka-1207\n\nOnline Registration Link: https://docs.google.com/forms/d/e/1FAIpQLSeNa7aHtHrNTHjleij5s7zqhDZyFeflZMDo2rX7gcws6OEz8Q/viewform?usp=dialog"
+    },
+    {
       id: "cme-paediatric-neurology-2026",
       title: "CME on Paediatric Neurology Advances: Genetic Epilepsy, Neuro-immunology & Epilepsy Surgery",
       type: "event",
       priority: "high",
       date: "2026-09-21",
-      isNew: true,
+      isNew: false,
       registrationUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdVEQme-8NpsdmL0RPPPeEqXPth3KTZ8O1niuegdd5mgPkVgA/viewform",
       description: "We are pleased to announce the CME on \"Paediatric Neurology Advances: Genetic Epilepsy, Neuro-immunology & Epilepsy Surgery\" organized by Bangladesh Child Neurology Society (BCNS).\n\n📅 Date: 21 September 2026\n⏰ Time: 08.00 AM\n🏥 Venue: Room no. 507, Lecturer Hall, Super Specialized Hospital, BMU, Dhaka-1100\n\nOnline Registration Link: https://docs.google.com/forms/d/e/1FAIpQLSdVEQme-8NpsdmL0RPPPeEqXPth3KTZ8O1niuegdd5mgPkVgA/viewform"
     },

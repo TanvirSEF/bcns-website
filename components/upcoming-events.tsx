@@ -1,29 +1,71 @@
 "use client";
 
-import { Heart, Users, Award } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Heart, Users, Award, Calendar, MapPin, ExternalLink } from "lucide-react";
 import Link from "next/link";
 
+const UPCOMING_CME_EVENT = {
+  title:
+    "CME on Advances in Paediatric Neurology: Cerebral Palsy, Neurorehabilitation and Neurometabolic Disorders",
+  dateDisplay: "10 Jan 2027",
+  timeDisplay: "09:00 AM - 01:00 PM",
+  location:
+    "Conference Hall, 2nd Floor, National Institute of Neurosciences & Hospital (NINS&H), Dhaka-1207",
+  registrationUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSeNa7aHtHrNTHjleij5s7zqhDZyFeflZMDo2rX7gcws6OEz8Q/viewform?usp=dialog",
+  endMs: new Date("2027-01-10T13:00:00+06:00").getTime(),
+};
+
 export function UpcomingEvents() {
+  const [isEventActive, setIsEventActive] = useState(
+    () => Date.now() < UPCOMING_CME_EVENT.endMs
+  );
+
+  useEffect(() => {
+    const remaining = UPCOMING_CME_EVENT.endMs - Date.now();
+    if (remaining <= 0) {
+      setIsEventActive(false);
+      return;
+    }
+    const timer = setTimeout(() => setIsEventActive(false), Math.min(remaining, 2147483647));
+    return () => clearTimeout(timer);
+  }, []);
+
   const marqueeContent = (
     <div className="flex items-center gap-x-3 shrink-0 whitespace-nowrap pr-8">
-      {/* Japan Fellowship Highlight (Temporarily hidden as requested by client)
-      <span className="inline-flex items-center gap-1.5 bg-rose-600 text-white font-bold text-[11px] sm:text-xs px-2.5 py-0.5 rounded-full shadow-xs">
-        JAPAN FELLOWSHIP
-      </span>
-      <span className="font-semibold text-xs sm:text-sm text-amber-200">
-        JSCN Scholarship Application Open!
-      </span>
-      <a
-        href="https://docs.google.com/forms/d/1oxpBjXxsP_vDmwkaVnK1ALJrKIEWYUfRdyOpHs9jm5s/viewform"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-xs sm:text-sm bg-linear-to-r from-amber-300 to-amber-400 hover:from-amber-400 hover:to-amber-500 text-slate-900 font-bold px-2.5 py-0.5 rounded-full shadow-xs transition-transform hover:scale-105 cursor-pointer inline-flex items-center gap-1"
-      >
-        <span>Apply Now</span>
-        <ExternalLink className="h-3 w-3" />
-      </a>
-      <span className="hidden sm:inline text-white/70">•</span>
-      */}
+      {isEventActive && (
+        <>
+          <span className="bg-amber-400 text-gray-950 font-extrabold text-[10px] sm:text-xs uppercase tracking-wider px-2 py-0.5 rounded-sm shrink-0">
+            Upcoming CME
+          </span>
+          <span className="font-bold text-xs sm:text-sm text-white">
+            {UPCOMING_CME_EVENT.title}
+          </span>
+          <span className="text-white/60">•</span>
+          <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-blue-100 font-medium">
+            <Calendar className="h-3.5 w-3.5 text-amber-300 shrink-0" />
+            <span>
+              {UPCOMING_CME_EVENT.dateDisplay}, {UPCOMING_CME_EVENT.timeDisplay}
+            </span>
+          </span>
+          <span className="text-white/60">•</span>
+          <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-blue-100">
+            <MapPin className="h-3.5 w-3.5 text-emerald-300 shrink-0" />
+            <span>{UPCOMING_CME_EVENT.location}</span>
+          </span>
+          <span className="text-white/60">•</span>
+          <a
+            href={UPCOMING_CME_EVENT.registrationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs sm:text-sm bg-linear-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white px-3 py-0.5 rounded-full font-bold shadow-sm transition-transform hover:scale-105 cursor-pointer"
+          >
+            <span>Register Now</span>
+            <ExternalLink className="h-3 w-3" />
+          </a>
+          <span className="text-white/60">•</span>
+        </>
+      )}
 
       {/* BCNS Welcome Info */}
       <Heart className="h-4 w-4 text-pink-300 animate-pulse shrink-0" />
@@ -65,8 +107,12 @@ export function UpcomingEvents() {
         <div className="flex items-center gap-3 sm:gap-4">
           {/* Label */}
           <div className="hidden sm:flex items-center space-x-2 bg-white/95 backdrop-blur-sm text-blue-800 px-3 py-1 rounded-full font-extrabold text-xs uppercase tracking-wide shrink-0 shadow-sm">
-            <div className="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></div>
-            <span>WELCOME</span>
+            <div
+              className={`w-2 h-2 rounded-full ${
+                isEventActive ? "bg-rose-500 animate-ping" : "bg-blue-600 animate-pulse"
+              }`}
+            ></div>
+            <span>{isEventActive ? "UPCOMING" : "WELCOME"}</span>
           </div>
 
           {/* Marquee Content */}
