@@ -10,7 +10,7 @@ export function LogoBanner() {
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0"
       >
-        <div className="relative mx-auto flex h-full w-full max-w-[1920px] items-stretch justify-between">
+        <div className="relative flex h-full w-full items-stretch justify-between">
           {/* Left Panoramic Wing: Shaheed Minar, Jatiyo Smriti Soudho, Shapla & Nouka */}
           <div className="relative h-full shrink-0">
             <Image

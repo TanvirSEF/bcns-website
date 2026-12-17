@@ -47,51 +47,9 @@ export function Hero() {
   ];
 
   return (
-    <section className="relative w-full overflow-hidden bg-linear-to-r from-[#e3f1fc] via-[#f4f9ff] to-[#e3f1fc] py-3 sm:py-4 md:py-5 border-b border-blue-100/80">
-      {/* Symmetrical Bangladeshi Cultural Side Panels (Alpana, Kalka, Shapla, Krishnachura & Jamdani) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-0 hidden lg:block"
-      >
-        {/* Left Cultural Side Panel */}
-        <div className="absolute inset-y-0 left-0 h-full">
-          <Image
-            src="/images/hero-cultural-side.jpg"
-            alt=""
-            width={580}
-            height={1344}
-            priority
-            sizes="(max-width: 1280px) 180px, 340px"
-            className="h-full w-auto object-cover object-left opacity-90 xl:opacity-95"
-            style={{
-              maskImage: "linear-gradient(to right, black 75%, transparent 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to right, black 75%, transparent 100%)",
-            }}
-          />
-        </div>
-
-        {/* Right Cultural Side Panel (Mirrored for Royal Symmetry) */}
-        <div className="absolute inset-y-0 right-0 h-full">
-          <Image
-            src="/images/hero-cultural-side.jpg"
-            alt=""
-            width={580}
-            height={1344}
-            priority
-            sizes="(max-width: 1280px) 180px, 340px"
-            className="h-full w-auto -scale-x-100 object-cover object-left opacity-90 xl:opacity-95"
-            style={{
-              maskImage: "linear-gradient(to right, black 75%, transparent 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to right, black 75%, transparent 100%)",
-            }}
-          />
-        </div>
-      </div>
-
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-xl sm:rounded-2xl bg-slate-900 shadow-xl ring-1 ring-blue-900/10">
+    <section className="w-full bg-slate-50/70 py-3 sm:py-4 md:py-5">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-xl sm:rounded-2xl bg-slate-900 shadow-lg border border-slate-200/80">
           <Carousel
             setApi={setApi}
             className="w-full"
