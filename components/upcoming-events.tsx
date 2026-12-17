@@ -8,12 +8,12 @@ const UPCOMING_CME_EVENT = {
   title:
     "CME on Advances in Paediatric Neurology: Cerebral Palsy, Neurorehabilitation and Neurometabolic Disorders",
   dateDisplay: "10 Jan 2027",
-  timeDisplay: "09:00 AM - 01:00 PM",
+  timeDisplay: "08:00 AM - 02:00 PM",
   location:
     "Conference Hall, 2nd Floor, National Institute of Neurosciences & Hospital (NINS&H), Dhaka-1207",
   registrationUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSeNa7aHtHrNTHjleij5s7zqhDZyFeflZMDo2rX7gcws6OEz8Q/viewform?usp=dialog",
-  endMs: new Date("2027-01-10T13:00:00+06:00").getTime(),
+  endMs: new Date("2027-01-10T14:00:00+06:00").getTime(),
 };
 
 export function UpcomingEvents() {

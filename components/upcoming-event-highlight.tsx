@@ -7,7 +7,7 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import type { Event } from "@/types/api";
 
-const FEATURED_EVENT_END_MS = new Date("2027-01-10T13:00:00+06:00").getTime();
+const FEATURED_EVENT_END_MS = new Date("2027-01-10T14:00:00+06:00").getTime();
 
 const FEATURED_UPCOMING_EVENT: Event = {
   id: "cme-advances-paediatric-neurology-jan-2027",
@@ -15,8 +15,8 @@ const FEATURED_UPCOMING_EVENT: Event = {
     "CME on Advances in Paediatric Neurology: Cerebral Palsy, Neurorehabilitation and Neurometabolic Disorders",
   description:
     "CME on Advances in Paediatric Neurology: Cerebral Palsy, Neurorehabilitation and Neurometabolic Disorders organized by Bangladesh Child Neurology Society (BCNS).",
-  date: "2027-01-10T03:00:00.000Z",
-  time: "09:00 AM - 01:00 PM",
+  date: "2027-01-10T02:00:00.000Z",
+  time: "08:00 AM - 02:00 PM",
   category: "program",
   location:
     "Conference Hall, 2nd Floor, National Institute of Neurosciences & Hospital (NINS&H), Dhaka-1207",
